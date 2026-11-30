@@ -1575,3 +1575,19 @@ overflow: visible !important;
   margin-top: 20px !important;
   line-height: 0.9 !important;
 }
+
+/* Ajuste exclusivo para celulares estrechos (Galaxy / Android) */
+@media screen and (max-width: 412px) {
+  #footerSection {
+    margin-top: -50px !important;
+    padding-bottom: 50px !important;
+  }
+
+  .footer-card .footer-xv-text {
+    margin-top: 205px !important;
+  }
+
+  .footer-card .footer-name-text {
+    font-size: 4.3rem !important;
+  }
+}
