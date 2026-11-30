@@ -1612,3 +1612,46 @@ html {
     margin-top: 24px !important;
   }
 }
+
+/* ==========================================
+   AJUSTE PROPORCIONAL INTERNO PARA GALAXY / MÓVIL
+   ========================================== */
+@media screen and (max-width: 430px) {
+  /* 1. Asegura que cada tarjeta conserve exactamente su proporción 800x1250 */
+  .event-canvas-card:not(.footer-card) {
+    width: 100% !important;
+    aspect-ratio: 800 / 1250 !important;
+    height: auto !important;
+    min-height: unset !important;
+    background-size: 100% 100% !important;
+    padding-top: 8% !important;
+    padding-bottom: 8% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Compacta títulos, párrafos e íconos internos para que quepan en sus marcos */
+  .event-canvas-card:not(.footer-card) h1,
+  .event-canvas-card:not(.footer-card) h2 {
+    font-size: clamp(1.8rem, 7.5vw, 2.4rem) !important;
+    margin-top: 2% !important;
+    margin-bottom: 2% !important;
+    line-height: 1.1 !important;
+  }
+
+  .event-canvas-card:not(.footer-card) h3,
+  .event-canvas-card:not(.footer-card) p,
+  .event-canvas-card:not(.footer-card) span {
+    font-size: clamp(0.75rem, 3.1vw, 0.92rem) !important;
+    line-height: 1.25 !important;
+    margin-top: 1% !important;
+    margin-bottom: 1.5% !important;
+  }
+
+  /* 3. Ajusta el tamaño y margen de los botones 'Ver mapa' */
+  .event-canvas-card:not(.footer-card) a,
+  .event-canvas-card:not(.footer-card) button {
+    padding: 8px 22px !important;
+    font-size: 0.85rem !important;
+    margin-top: 2% !important;
+  }
+}
