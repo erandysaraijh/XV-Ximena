@@ -1612,26 +1612,41 @@ html {
 }
 
 /* ==========================================
-   CORRECCIÓN DEFINITIVA EN GALAXY / ANDROID
+   CORRECCIÓN NATIVA POR ANCHO EN ANDROID / GALAXY
    ========================================== */
 @media screen and (max-width: 480px) {
-  /* Evita que Android infle fuentes */
   html, body {
     -webkit-text-size-adjust: 100% !important;
     text-size-adjust: 100% !important;
     overflow-x: hidden !important;
   }
 
-  /* Fuerza a que cada tarjeta (Padres, Ceremonia, Recepción, Dress Code, Regalos) 
-     se comporte como un lienzo fijo de 430px escalado al ancho exacto del celular */
   .event-canvas-card:not(.footer-card) {
     width: 430px !important;
     max-width: none !important;
     aspect-ratio: 800 / 1250 !important;
     height: auto !important;
     background-size: 100% 100% !important;
-    zoom: calc(100vw / 430) !important;
     margin-left: auto !important;
     margin-right: auto !important;
+    zoom: 0.95 !important;
+  }
+}
+
+@media screen and (max-width: 415px) {
+  .event-canvas-card:not(.footer-card) {
+    zoom: 0.90 !important;
+  }
+}
+
+@media screen and (max-width: 395px) {
+  .event-canvas-card:not(.footer-card) {
+    zoom: 0.85 !important;
+  }
+}
+
+@media screen and (max-width: 365px) {
+  .event-canvas-card:not(.footer-card) {
+    zoom: 0.82 !important;
   }
 }
