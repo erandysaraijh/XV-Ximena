@@ -1518,10 +1518,20 @@ overflow: visible !important;
    SECCIÓN FINAL DE CIERRE (SUBIR ILUSTRACIÓN Y TEXTOS)
    ========================================== */
 
+   /* Asegura que la nota aclaratoria quede visible y por encima de cualquier fondo */
+.rsvp-note {
+  position: relative !important;
+  z-index: 10 !important;
+  margin-bottom: 20px !important;
+}
+
+
 /* 1. Ajuste del contenedor de la sección completa */
 #footerSection {
-  margin-top: -200px !important; /* Elimina el gran hueco crema entre el botón y la tarjeta */
+  margin-top: -140px !important; /* Elimina el gran hueco crema entre el botón y la tarjeta */
   padding-top: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
 }
 
 /* 2. Ajuste de la tarjeta y la ilustración de Canva */
