@@ -1515,20 +1515,40 @@ overflow: visible !important;
 }
 
 /* ==========================================
+   ESTABILIDAD DE DISEÑO EN ANDROID (GALAXY)
+   ========================================== */
+
+/* 1. Evita que Android infle el tamaño de las letras del sistema */
+html {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+/* 2. Mantiene la proporción exacta 800x1250 de tus fondos de Canva en todas las tarjetas */
+.event-canvas-card:not(.footer-card) {
+  width: 100% !important;
+  aspect-ratio: 800 / 1250 !important;
+  height: auto !important;
+  min-height: unset !important;
+  background-size: 100% 100% !important;
+  background-position: center top !important;
+  overflow: hidden !important;
+}
+
+/* ==========================================
    SECCIÓN FINAL DE CIERRE (SUBIR ILUSTRACIÓN Y TEXTOS)
    ========================================== */
 
-   /* Asegura que la nota aclaratoria quede visible y por encima de cualquier fondo */
+/* Asegura que la nota aclaratoria quede visible y por encima de cualquier fondo */
 .rsvp-note {
   position: relative !important;
   z-index: 10 !important;
   margin-bottom: 20px !important;
 }
 
-
 /* 1. Ajuste del contenedor de la sección completa */
 #footerSection {
-  margin-top: -140px !important; /* Elimina el gran hueco crema entre el botón y la tarjeta */
+  margin-top: -140px !important;
   padding-top: 0 !important;
   position: relative !important;
   z-index: 1 !important;
@@ -1536,43 +1556,42 @@ overflow: visible !important;
 
 /* 2. Ajuste de la tarjeta y la ilustración de Canva */
 .event-canvas-card.footer-card {
-  min-height: auto !important; /* Rompe la altura alta por defecto */
-  aspect-ratio: auto !important; /* Desactiva la proporción 800/1250 en esta tarjeta */
-  height: 480px !important; /* Le da la altura exacta para ver el semicírculo completo */
+  min-height: auto !important;
+  aspect-ratio: 800 / 750 !important; /* Mantiene la proporción real de border.png sin recortes */
+  height: auto !important;
   background-image: url('imagenes/border.png') !important;
-  background-position: center top !important; /* Alinea la ilustración desde arriba */
-  background-size: cover !important;
+  background-position: center top !important;
+  background-size: 100% 100% !important; /* Evita el zoom que mueve los diamantes */
   background-repeat: no-repeat !important;
   
   display: flex !important;
   flex-direction: column !important;
-  justify-content: flex-start !important; /* Permite posicionar los textos libremente */
+  justify-content: flex-start !important;
   align-items: center !important;
   padding-top: 0 !important;
+  padding-bottom: 12% !important;
 }
 
 /* 3. Posicionamiento exacto de 'MIS XV AÑOS' (Arriba de la línea) */
 .footer-card .footer-xv-text {
   font-family: 'Playfair Display', serif !important;
-  font-size: 1.5rem !important;
+  font-size: clamp(1.15rem, 4.2vw, 1.5rem) !important;
   font-weight: 600 !important;
   color: #ffffff !important;
   letter-spacing: 3px !important;
   text-transform: uppercase !important;
-  
-  /* MARGEN PARA SUBIR/BAJAR EL TEXTO SOBRE EL SEMICÍRCULO: */
-  margin-top: 230px !important; /* Si quieres que suba aún más, baja este número (ej. 210px) */
-  margin-bottom: 25px !important; /* Distancia para librar la línea con diamantes */
+  margin-top: 34% !important;    /* Sube 'MIS XV AÑOS' para despegarlo de la línea */
+  margin-bottom: 5% !important; /* Reduce el hueco para que 'Ximena' suba a su lugar */
 }
 
 /* 4. Posicionamiento de 'Ximena' (Abajo de la línea) */
 .footer-card .footer-name-text {
   font-family: 'Pinyon Script', cursive, serif !important;
-  font-size: 5rem !important;
+  font-size: clamp(3.6rem, 13vw, 5rem) !important;
   font-weight: 400 !important;
   color: #ffffff !important;
   margin: 0 !important;
-  margin-top: 20px !important;
+  margin-top: 2% !important;      /* Elimina el empuje extra hacia abajo */
   line-height: 0.9 !important;
 }
 
@@ -1584,10 +1603,12 @@ overflow: visible !important;
   }
 
   .footer-card .footer-xv-text {
-    margin-top: 205px !important;
+    margin-top: 195px !important;
+    margin-bottom: 28px !important;
   }
 
   .footer-card .footer-name-text {
-    font-size: 4.3rem !important;
+    font-size: 4.2rem !important;
+    margin-top: 24px !important;
   }
 }
